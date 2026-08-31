@@ -14,10 +14,8 @@ class HomePage(BasePage):
 
     @allure.step("Кликаем на кнопку 'Лента заказов'")
     def click_on_order_feed_button(self):
-        from pages.order_feed_page import OrderFeedPage
         self.wait_for_modal_overlay_hidden(HomePageLocators.MODAL_OVERLAY)
         self.click_on_element(HomePageLocators.ORDER_FEED_BUTTON)
-        return OrderFeedPage(self.driver)
 
 
     @allure.step("Кликаем на ингредиент")

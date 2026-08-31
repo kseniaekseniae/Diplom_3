@@ -16,9 +16,7 @@ class OrderFeedPage(BasePage):
 
     @allure.step("Кликаем на кнопку 'Конструктор'")
     def click_on_constructor_button(self):
-        from pages.home_page import HomePage
         self.click_on_element(GeneralLocators.CONSTRUCTOR_BUTTON)
-        return HomePage(self.driver)
 
 
     @allure.step("Проверяем, что заказ появляется в разделе 'В работе' в ленте заказов")

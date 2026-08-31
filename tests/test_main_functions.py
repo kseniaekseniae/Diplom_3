@@ -1,4 +1,5 @@
 from pages.home_page import HomePage
+from pages.order_feed_page import OrderFeedPage
 import allure
 
 
@@ -11,9 +12,10 @@ class TestMainFunctions:
 
         home_page = HomePage(driver)
         home_page.open()
-        order_page = home_page.click_on_order_feed_button()
-        home_page = order_page.click_on_constructor_button()
-
+        home_page.click_on_order_feed_button()
+        order_page = OrderFeedPage(driver)
+        order_page.click_on_constructor_button()
+        
         assert home_page.get_url() == HomePage.URL
 
 
@@ -23,7 +25,8 @@ class TestMainFunctions:
     
         home_page = HomePage(driver)
         home_page.open()
-        order_page = home_page.click_on_order_feed_button()
+        home_page.click_on_order_feed_button()
+        order_page = OrderFeedPage(driver)
     
         assert 'feed' in order_page.get_url()
 
