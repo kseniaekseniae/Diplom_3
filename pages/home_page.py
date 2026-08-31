@@ -1,11 +1,12 @@
 import allure
 from locators.home_page_locators import HomePageLocators
 from pages.base_page import BasePage
+from constants import Url
 
 
 class HomePage(BasePage):
 
-    URL = "https://stellarburgers.education-services.ru/"
+    URL = Url.HOME_PAGE_URL
 
     def __init__(self, driver):
         super().__init__(driver)
