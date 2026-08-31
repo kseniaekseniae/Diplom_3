@@ -16,12 +16,9 @@ def driver(request):
 
 
 @pytest.fixture
-def user_data():
-    return generate_user_data()
+def registered_user():
 
-
-@pytest.fixture
-def registered_user(user_data):
+    user_data = generate_user_data()
 
     response = requests.post(Url.CREATE_USER, json=user_data)
 
