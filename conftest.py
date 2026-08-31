@@ -1,0 +1,36 @@
+import pytest
+import requests
+from selenium import webdriver
+from helpers.generators import generate_user_data
+from constants import Url
+
+
+@pytest.fixture(params=["chrome", "firefox"])
+def driver(request):
+    if request.param == "chrome":
+        driver = webdriver.Chrome()
+    elif request.param == "firefox":
+        driver = webdriver.Firefox()
+    yield driver
+    driver.quit()
+
+
+@pytest.fixture
+def registered_user():
+
+    user_data = generate_user_data()
+
+    response = requests.post(Url.CREATE_USER, json=user_data)
+
+    response = requests.post(Url.LOGIN_USER, json=user_data)
+
+    login_user_data = {"data": {"email":user_data["email"], "password":user_data["password"]}, "name": user_data["name"], "accessToken": response.json()["accessToken"], "refreshToken": response.json()["refreshToken"]}
+
+    yield login_user_data
+
+    if login_user_data["accessToken"]:
+
+        response = requests.delete(Url.DELETE_USER, headers={'Authorization': login_user_data["accessToken"]})
+
+        if response.status_code not in (200, 202, 204, 404):
+            raise AssertionError(f'Не удалось удалить пользователя, код ошибки: {response.status_code}')
